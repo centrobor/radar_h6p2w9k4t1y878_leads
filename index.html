@@ -128,6 +128,8 @@ dialog::backdrop{background:rgba(10,22,40,.55);backdrop-filter:blur(3px)}
 .close{border:0;background:#eef3f8;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex:none}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
 .field{background:#f7fafc;border:1px solid #e6eef6;border-radius:14px;padding:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.field.venda{background:var(--green-soft);border-color:#bfe6d2;color:var(--green);font-weight:800}
+.field.venda small{color:var(--green)}
 .field small{display:block;color:var(--muted);text-transform:uppercase;font-size:.62rem;letter-spacing:.6px;font-weight:750;margin-bottom:5px}
 .wide{grid-column:1/-1}
 
@@ -619,8 +621,8 @@ function historyHTML(l) {
       </div></div>`;
   }).join('');
 }
-const field = (label, value, wide = false) =>
-  `<div class="field${wide ? ' wide' : ''}"><small>${label}</small>${esc(value || '—')}</div>`;
+const field = (label, value, wide = false, cls = '') =>
+  `<div class="field${wide ? ' wide' : ''}${cls ? ' ' + cls : ''}"><small>${label}</small>${esc(value || '—')}</div>`;
 function detail(l) {
   if (!l) return;
   $('dTitle').textContent = l.empresa || l.nome_contato || 'Lead';
@@ -635,7 +637,7 @@ function detail(l) {
     field('Origem (UTM)', [l.utm_source, l.utm_medium].filter(Boolean).join(' · ') || l.origem),
     field('Cadastro realizado', l.cadastro_realizado ? 'Sim' : 'Não'),
     field('Valor proposta', money(l.valor_proposta)),
-    field('Valor venda', money(l.valor_venda)),
+    field('Valor venda', money(l.valor_venda), false, Number(l.valor_venda) > 0 ? 'venda' : ''),
     field('Mensagem', l.mensagem, true)
   ].join('');
   $('dHistory').innerHTML = historyHTML(l);
