@@ -3,7 +3,7 @@
    antigos e assume na hora (skipWaiting + clients.claim).
    HTML é network-first (sempre a versão nova quando online; cache só
    como reserva offline). A API de leads NUNCA é cacheada. */
-const VERSION = 'leads-marketing-20261215-v4';
+const VERSION = 'leads-marketing-20261215-v5';
 const SHELL = ['./index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
