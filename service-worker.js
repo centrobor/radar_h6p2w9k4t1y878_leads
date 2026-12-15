@@ -1,23 +1,46 @@
-// Visualizador de leads do marketing — cache só da casca.
-// Dados de leads NUNCA entram em cache: sempre rede (BD do Radar).
-const CACHE = 'leads-centrobor-shell-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest'];
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+/* Radar Centrobor · Leads (marketing)
+   Cache-bust: suba a versão a cada publicação — o SW novo apaga os caches
+   antigos e assume na hora (skipWaiting + clients.claim).
+   HTML é network-first (sempre a versão nova quando online; cache só
+   como reserva offline). A API de leads NUNCA é cacheada. */
+const VERSION = 'leads-marketing-20261215-v1';
+const SHELL = ['./index.html', './manifest.webmanifest', './icon.svg'];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(VERSION)
+      .then(cache => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+  );
 });
-self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys()
-    .then((names) => Promise.all(names.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
-    .then(() => self.clients.claim()));
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
-self.addEventListener('fetch', (event) => {
+
+self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  event.respondWith(fetch(event.request)
-    .then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(event.request, copy)).catch(() => {});
-      return res;
-    })
-    .catch(() => caches.match(event.request).then((hit) => hit || caches.match('./index.html'))));
+  if (event.request.method !== 'GET') return;
+  // dados do Radar: sempre rede, sem cache
+  if (url.origin !== self.location.origin) return;
+
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(event.request)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(VERSION).then(cache => cache.put('./index.html', copy));
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+  event.respondWith(
+    caches.match(event.request).then(hit => hit || fetch(event.request))
+  );
 });

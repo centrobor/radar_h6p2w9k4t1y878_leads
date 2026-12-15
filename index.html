@@ -5,182 +5,917 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a1628">
+<meta name="description" content="Leads do marketing da Centrobor, direto do Radar.">
 <title>Centrobor · Leads</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="https://radarcentrobor-2-teste.onrender.com/icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="https://radarcentrobor-2-teste.onrender.com/icon-180.png">
+<link rel="preconnect" href="https://radarcentrobor-2-teste.onrender.com" crossorigin>
 <style>
-:root{--ink:#10243e;--muted:#64748b;--bg:#eef3f8;--card:#fff;--line:#dbe5ef;--green:#087f4d;--green2:#0aa15f;--navy:#0a1628;--amber:#b45309;--red:#b91c1c;--blue:#1d4ed8;--radius:18px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+:root{
+  --ink:#10243e;--muted:#5b6b7f;--bg:#eef3f8;--card:#fff;--line:#dbe5ef;
+  --green:#087f4d;--green2:#0aa15f;--green-soft:#e6f6ee;--navy:#0a1628;
+  --amber:#b45309;--red:#b91c1c;--blue:#1d4ed8;--radius:18px;
+  --shadow:0 8px 28px rgba(16,36,62,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid rgba(10,161,95,.55);outline-offset:2px;border-radius:8px}
 .wrap{max-width:1440px;margin:auto;padding:16px}
-.top{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:10px 16px;box-shadow:0 8px 28px rgba(16,36,62,.08)}
-.logo{width:42px;height:42px;border-radius:50%;background:var(--navy);object-fit:contain;padding:5px}
-h1{font-size:1.05rem;margin:0}.sub{font-size:.72rem;color:var(--muted)}
-.spacer{flex:1}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:650;cursor:pointer;font-size:.82rem;text-decoration:none;display:inline-flex;gap:7px;align-items:center}
-.btn:hover{border-color:#a9bfd4}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn[hidden]{display:none}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+
+/* ---------- topo / logo (transparente, sem caixa/fundo/borda) ---------- */
+.top{position:sticky;top:10px;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid var(--line);
+  border-radius:999px;padding:8px 16px 8px 12px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:44px;height:44px;flex:none;background:transparent;border:0;box-shadow:none}
+h1{font-size:1.05rem;margin:0;line-height:1.15;white-space:nowrap}
+h1 .thin{color:var(--green);font-weight:800}
+.sub{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;
+  font-weight:650;cursor:pointer;font-size:.82rem;text-decoration:none;display:inline-flex;gap:7px;align-items:center;min-height:40px}
+.btn:hover{border-color:#a9bfd4;background:#f8fbfd}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:#076b41}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn[hidden]{display:none}
+.btn svg{width:15px;height:15px;flex:none}
+
+/* ---------- período ---------- */
+.periodbar{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
+.periodbar .plabel{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.seg{display:inline-flex;background:#eef3f8;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.82rem;
+  padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(10,22,40,.25)}
+.period-desc{font-size:.82rem;color:var(--muted)}
+.period-desc strong{color:var(--ink)}
+.dates{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dates input{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:.82rem;background:#fff;min-height:40px}
+.dates span{color:var(--muted);font-size:.8rem}
+.years-pop{position:absolute;top:calc(100% + 8px);left:14px;z-index:40;background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 18px 44px rgba(16,36,62,.18);padding:14px;min-width:240px}
+.years-pop[hidden]{display:none}
+.years-pop h3{margin:0 0 4px;font-size:.9rem}
+.years-pop p{margin:0 0 10px;font-size:.76rem;color:var(--muted)}
+.years-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.years-grid label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;font-size:.85rem;font-weight:650;cursor:pointer}
+.years-grid label:has(input:checked){background:var(--green-soft);border-color:var(--green2);color:var(--green)}
+.years-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* ---------- KPIs ---------- */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:96px}
 .kpi small{text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;font-size:.65rem}
-.kpi strong{display:block;font-size:1.45rem;margin-top:5px}.kpi span{color:var(--muted);font-size:.75rem}
+.kpi strong{display:block;font-size:1.45rem;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.75rem}
+.skel{border-radius:8px;background:linear-gradient(90deg,#e6edf4 25%,#f2f6fa 50%,#e6edf4 75%);
+  background-size:200% 100%;animation:shimmer 1.2s infinite;color:transparent!important}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- filtros / lista ---------- */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.filters input,.filters select{border:1px solid var(--line);border-radius:999px;padding:10px 14px;font:inherit;font-size:.85rem;background:#fff;min-height:42px}
-.filters .search{flex:1;min-width:220px}.statusline{color:var(--muted);font-size:.8rem;margin:12px 2px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:16px}
-table{width:100%;border-collapse:collapse;min-width:980px}th{position:sticky;top:0;background:#f4f8fc;text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:12px}
-td{padding:12px;border-top:1px solid #edf2f7;vertical-align:top;font-size:.86rem}tbody tr{cursor:pointer}tbody tr:hover{background:#f7fbf8}
-.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:750;background:#e8eef5;color:#334155;white-space:nowrap}
-.badge.vendeu{background:#dcfce7;color:#166534}.badge.em_atendimento,.badge.em_aberto{background:#dbeafe;color:#1e40af}
-.badge.nao_fechou{background:#fee2e2;color:#991b1b}.badge.sem_atendimento{background:#fef3c7;color:#92400e}
-.muted{color:var(--muted);font-size:.78rem}.money{font-variant-numeric:tabular-nums;white-space:nowrap}
-.cards{display:none}.empty{padding:44px;text-align:center;color:var(--muted)}
-dialog{border:0;border-radius:24px;padding:0;max-width:min(920px,94vw);width:920px;max-height:92dvh;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.filters input,.filters select{border:1px solid var(--line);border-radius:999px;padding:10px 14px;
+  font-size:.85rem;background:#fff;min-height:42px;color:var(--ink)}
+.filters .search{flex:1;min-width:220px}
+.statusline{color:var(--muted);font-size:.8rem;margin:12px 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.statusline .dot{width:8px;height:8px;border-radius:50%;background:var(--green2);flex:none}
+.statusline.loading .dot{background:var(--amber);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:16px;max-height:72dvh}
+table{width:100%;border-collapse:collapse;min-width:1020px}
+th{position:sticky;top:0;background:#f4f8fc;text-align:left;font-size:.68rem;text-transform:uppercase;
+  letter-spacing:.5px;color:var(--muted);padding:12px;z-index:2}
+td{padding:12px;border-top:1px solid #edf2f7;vertical-align:top;font-size:.86rem}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f7fbf8}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:750;
+  background:#e8eef5;color:#334155;white-space:nowrap}
+.badge.vendeu{background:#dcfce7;color:#166534}
+.badge.em_atendimento,.badge.em_aberto{background:#dbeafe;color:#1e40af}
+.badge.nao_fechou{background:#fee2e2;color:#991b1b}
+.badge.sem_atendimento{background:#fef3c7;color:#92400e}
+.badge.spam{background:#e5e7eb;color:#4b5563}
+.muted{color:var(--muted);font-size:.78rem}
+.canal{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.74rem;
+  font-weight:700;background:rgba(30,58,95,.08);color:#334155;white-space:nowrap}
+.canal svg{width:13px;height:13px;flex:none}
+.canal.c-instagram{background:#fdf0f6;color:#b02a6b}
+.canal.c-facebook,.canal.c-meta{background:#eaf1fe;color:#1d4ed8}
+.canal.c-google{background:#fef6e0;color:#92600a}
+.canal.c-whatsapp{background:#e6f6ee;color:#087f4d}
+.canal.c-internet,.canal.c-site{background:#e8f4f8;color:#0e6b8a}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards{display:none}
+.empty{padding:44px;text-align:center;color:var(--muted)}
+.morebar{display:flex;justify-content:center;padding:16px 0 4px}
+.morebar[hidden]{display:none}
+
+/* ---------- modais ---------- */
+dialog{border:0;border-radius:24px;padding:0;max-width:min(920px,94vw);width:920px;max-height:92dvh;
+  box-shadow:0 24px 70px rgba(0,0,0,.28);color:var(--ink)}
 dialog::backdrop{background:rgba(10,22,40,.55);backdrop-filter:blur(3px)}
-.modal{padding:22px;overflow:auto;max-height:92dvh}.modal-head{display:flex;justify-content:space-between;gap:16px;align-items:start}
-.modal h2{margin:0;font-size:1.35rem}.close{border:0;background:#eef3f8;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.field{background:#f7fafc;border:1px solid #e6eef6;border-radius:14px;padding:12px;overflow-wrap:anywhere}
+.modal{padding:22px;overflow:auto;max-height:92dvh}
+.modal-head{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.modal h2{margin:0;font-size:1.35rem}
+.modal h3{margin:22px 0 4px;font-size:1rem}
+.close{border:0;background:#eef3f8;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
+.field{background:#f7fafc;border:1px solid #e6eef6;border-radius:14px;padding:12px;overflow-wrap:anywhere;white-space:pre-wrap}
 .field small{display:block;color:var(--muted);text-transform:uppercase;font-size:.62rem;letter-spacing:.6px;font-weight:750;margin-bottom:5px}
-.wide{grid-column:1/-1}.timeline{display:grid;gap:10px;margin-top:12px}
-.event{border-left:3px solid var(--green2);background:#f7fafc;border-radius:0 14px 14px 0;padding:11px 14px;overflow-wrap:anywhere}
-.event small{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.78rem;padding:24px}
+.wide{grid-column:1/-1}
+
+/* timeline: anotação x evento automático */
+.timeline{display:grid;gap:10px;margin-top:12px}
+.event{display:flex;gap:12px;border:1px solid #e6eef6;border-left:4px solid var(--green2);
+  background:#fbfdfc;border-radius:0 14px 14px 0;padding:12px 14px;overflow-wrap:anywhere}
+.event.auto{border-left-color:#94a9bf;background:#f6f9fc}
+.event .eicon{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--green-soft);color:var(--green)}
+.event.auto .eicon{background:#e8eef5;color:#52677d}
+.event .eicon svg{width:16px;height:16px}
+.event .ebody{flex:1;min-width:0}
+.event .emeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.74rem;color:var(--muted);margin-bottom:4px}
+.event .ekind{font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:.62rem;
+  padding:2px 8px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.event.auto .ekind{background:#e8eef5;color:#52677d}
+.event .etext{white-space:pre-wrap;font-size:.88rem;line-height:1.45}
+.event.auto .etext{color:#3d5069}
+
+/* modal de exportação */
+#exportDialog{width:560px}
+.exp-opts{display:grid;gap:8px;margin:16px 0}
+.exp-opts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;cursor:pointer;font-size:.9rem}
+.exp-opts label:has(input:checked){border-color:var(--green2);background:var(--green-soft)}
+.exp-opts input{margin-top:3px;accent-color:var(--green)}
+.exp-opts small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.exp-sub{margin:8px 0 0 28px;display:none}
+.exp-opts label:has(input:checked)+.exp-sub{display:block}
+.exp-years{display:flex;gap:6px;flex-wrap:wrap}
+.exp-years label{padding:7px 11px;border-radius:999px;font-weight:650;font-size:.85rem}
+.exp-dates{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.exp-dates input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.exp-note{background:#f4f8fc;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.82rem;color:#3d5069}
+.exp-note label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.exp-note input{margin-top:2px;accent-color:var(--green)}
+.exp-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.exp-status{font-size:.82rem;color:var(--muted);margin-top:10px;min-height:1.2em}
+
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:24px}
+#printArea{display:none}
+
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:680px){.wrap{padding:10px}.top{border-radius:24px}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi strong{font-size:1.1rem}
-.tablewrap{display:none}.cards{display:grid;gap:10px}.card{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;cursor:pointer}
-.card h3{margin:0 0 5px;font-size:1rem}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid{grid-template-columns:1fr}
-.filters>*{flex:1 1 46%}.filters .search{flex-basis:100%}}
-@media print{.top,.filters,.btn{display:none!important}body{background:#fff}.wrap{max-width:none}.tablewrap{display:block;overflow:visible}table{min-width:0;font-size:11px}.cards{display:none}}
+@media(max-width:680px){
+  .wrap{padding:10px}.top{border-radius:24px;top:6px}
+  .sub{display:none}h1{font-size:1rem}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px;min-height:84px}.kpi strong{font-size:1.1rem}
+  .tablewrap{display:none}.cards{display:grid;gap:10px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;cursor:pointer;text-align:left;width:100%}
+  .card h3{margin:0 0 5px;font-size:1rem}
+  .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .grid{grid-template-columns:1fr}
+  .filters>*{flex:1 1 46%}.filters .search{flex-basis:100%}
+  .periodbar{padding:12px}.years-pop{left:0;right:0;min-width:0}
+  .modal{padding:16px}
+}
+
+/* ---------- PDF / impressão limpa ---------- */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  .wrap,footer{display:none!important}
+  #printArea{display:block;color:#10243e;font-size:11px}
+  #printArea .p-brand{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  #printArea .p-brand svg{width:34px;height:34px}
+  #printArea h1{font-size:18px;margin:0}
+  #printArea .p-period{font-size:13px;font-weight:700;color:#087f4d;margin:2px 0}
+  #printArea .p-meta{color:#5b6b7f;font-size:10px;margin-bottom:12px}
+  #printArea .p-kpis{display:flex;gap:18px;flex-wrap:wrap;border:1px solid #dbe5ef;border-radius:10px;
+    padding:10px 14px;margin-bottom:14px}
+  #printArea .p-kpis div small{display:block;text-transform:uppercase;letter-spacing:.5px;color:#5b6b7f;font-size:8px;font-weight:700}
+  #printArea .p-kpis strong{font-size:14px}
+  #printArea table{min-width:0;width:100%}
+  #printArea th{position:static;background:#f4f8fc;padding:7px 8px;font-size:8.5px}
+  #printArea td{padding:7px 8px;font-size:10px;border-top:1px solid #e6eef6}
+  #printArea tr{break-inside:avoid}
+  #printArea .badge{border:1px solid #dbe5ef;background:#fff!important;color:#10243e!important}
+  #printArea .canal{background:#fff!important;color:#334155!important;padding:0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-<img class="logo" src="https://radarcentrobor-2-teste.onrender.com/icon-192.png" alt="">
-<div><h1>Leads Centrobor</h1><div class="sub">Visualizador do marketing · direto do Radar</div></div>
-<div class="spacer"></div>
-<a class="btn" href="maps.html">Mapa</a>
-<button class="btn" id="installBtn" hidden>Instalar app</button>
-<button class="btn" id="exportBtn">Excel</button>
-<button class="btn" id="printBtn">PDF</button>
-<button class="btn primary" id="refreshBtn">Atualizar</button>
+  <div class="brand">
+    <!-- Logo Radar transparente (SVG inline): sem fundo escuro, sem borda/caixa -->
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Radar Centrobor">
+      <circle cx="32" cy="32" r="27" fill="none" stroke="#0a1628" stroke-width="4"/>
+      <circle cx="32" cy="32" r="17" fill="none" stroke="#0aa15f" stroke-width="3.5"/>
+      <circle cx="32" cy="32" r="7.5" fill="none" stroke="#0a1628" stroke-width="3"/>
+      <path d="M32 32 L50 15" stroke="#0aa15f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="3.4" fill="#087f4d"/>
+      <circle cx="44" cy="22" r="3" fill="#0aa15f"/>
+    </svg>
+    <div>
+      <h1>Radar <span class="thin">Centrobor</span> · Leads</h1>
+      <div class="sub">Visualizador do marketing · direto do Radar</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <a class="btn" href="maps.html">Mapa</a>
+  <button class="btn" id="installBtn" hidden>Instalar app</button>
+  <button class="btn" id="exportBtn" aria-haspopup="dialog">Excel</button>
+  <button class="btn" id="printBtn" aria-haspopup="dialog">PDF</button>
+  <button class="btn primary" id="refreshBtn">Atualizar</button>
 </header>
 
-<section class="kpis" id="kpis"></section>
+<section class="periodbar" aria-label="Período dos leads">
+  <span class="plabel" id="periodLabel">Período</span>
+  <div class="seg" role="group" aria-labelledby="periodLabel">
+    <button type="button" id="segAnoAtual" aria-pressed="true"></button>
+    <button type="button" id="segAnos" aria-pressed="false" aria-haspopup="true" aria-expanded="false">Selecionar anos…</button>
+    <button type="button" id="segTodos" aria-pressed="false">Todo o período</button>
+  </div>
+  <div class="dates">
+    <label class="muted" for="de">De</label><input id="de" type="date">
+    <span aria-hidden="true">→</span>
+    <label class="muted" for="ate">Até</label><input id="ate" type="date">
+  </div>
+  <span class="period-desc" id="periodDesc" aria-live="polite"></span>
+
+  <div class="years-pop" id="yearsPop" hidden role="dialog" aria-label="Selecionar anos">
+    <h3>Quais anos?</h3>
+    <p>Marque um ou mais anos. A lista, os KPIs e a exportação acompanham a escolha.</p>
+    <div class="years-grid" id="yearsGrid"></div>
+    <div class="years-actions">
+      <button class="btn" id="yearsCancel" type="button">Cancelar</button>
+      <button class="btn primary" id="yearsApply" type="button">Aplicar</button>
+    </div>
+  </div>
+</section>
+
+<section class="kpis" id="kpis" aria-label="Indicadores do período e filtro atuais"></section>
 
 <main class="panel">
-<div class="filters">
-<input class="search" id="q" type="search" placeholder="Buscar nome, empresa, CNPJ, campanha...">
-<select id="vendedor"><option value="">Todos os vendedores</option></select>
-<select id="status"><option value="">Todos os status</option></select>
-<select id="campanha"><option value="">Todas as campanhas</option></select>
-<select id="cadastro"><option value="">Cadastro: todos</option><option value="sim">Cadastro realizado</option><option value="nao">Sem cadastro</option></select>
-<input id="de" type="date" title="Data inicial"><input id="ate" type="date" title="Data final">
-<button class="btn" id="clearBtn">Limpar</button>
-</div>
-<div class="statusline" id="statusLine">Carregando leads do Radar...</div>
-<div class="tablewrap"><table><thead><tr>
-<th>Data</th><th>Lead</th><th>Contato</th><th>Status</th><th>Vendedor</th><th>Campanha</th><th>Proposta</th><th>Venda</th>
-</tr></thead><tbody id="tbody"></tbody></table></div>
-<div class="cards" id="cards"></div>
-<div class="empty" id="empty" hidden>Nenhum lead com esses filtros.</div>
+  <div class="filters" aria-label="Filtros">
+    <input class="search" id="q" type="search" placeholder="Buscar nome, empresa, CNPJ, campanha..." aria-label="Buscar">
+    <select id="vendedor" aria-label="Vendedor"><option value="">Todos os vendedores</option></select>
+    <select id="status" aria-label="Status"><option value="">Todos os status</option></select>
+    <select id="canal" aria-label="Canal de origem"><option value="">Todos os canais</option></select>
+    <select id="campanha" aria-label="Campanha"><option value="">Todas as campanhas</option></select>
+    <select id="cadastro" aria-label="Cadastro">
+      <option value="">Cadastro: todos</option>
+      <option value="sim">Cadastro realizado</option>
+      <option value="nao">Sem cadastro</option>
+    </select>
+    <button class="btn" id="clearBtn" type="button">Limpar filtros</button>
+  </div>
+  <div class="statusline" id="statusLine" aria-live="polite"><span class="dot"></span><span id="statusText">Carregando leads do Radar…</span></div>
+  <div class="tablewrap" id="tableWrap">
+    <table>
+      <thead><tr>
+        <th scope="col">Data</th><th scope="col">Lead</th><th scope="col">Contato</th><th scope="col">Status</th>
+        <th scope="col">Vendedor</th><th scope="col">Origem / campanha</th><th scope="col">Proposta</th><th scope="col">Venda</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="empty" id="empty" hidden>Nenhum lead com esses filtros neste período.</div>
+  <div class="morebar" id="moreBar" hidden>
+    <button class="btn" id="moreBtn" type="button"></button>
+  </div>
+  <div id="sentinel" aria-hidden="true"></div>
 </main>
 <footer>Radar Centrobor · Portal colaborativo da Centrobor</footer>
 </div>
 
-<dialog id="detail"><div class="modal">
-<div class="modal-head"><div><h2 id="dTitle"></h2><div class="muted" id="dSub"></div></div>
-<button class="close" id="closeBtn" aria-label="Fechar">×</button></div>
-<div class="grid" id="dGrid"></div>
-<h3>Histórico</h3><div class="timeline" id="dHistory"></div>
-</div></dialog>
+<!-- área exclusiva do PDF/impressão -->
+<section id="printArea" aria-hidden="true"></section>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="dTitle"></h2><div class="muted" id="dSub"></div></div>
+      <button class="close" id="closeBtn" aria-label="Fechar detalhe">×</button>
+    </div>
+    <div class="grid" id="dGrid"></div>
+    <h3>Observações e histórico</h3>
+    <div class="muted">Anotações da equipe e eventos automáticos do sistema, do mais recente para o mais antigo.</div>
+    <div class="timeline" id="dHistory"></div>
+  </div>
+</dialog>
+
+<dialog id="exportDialog" aria-labelledby="expTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="expTitle">Exportar</h2>
+        <div class="muted" id="expSub">Escolha o período que vai no arquivo.</div>
+      </div>
+      <button class="close" id="expClose" aria-label="Fechar exportação">×</button>
+    </div>
+
+    <div class="exp-opts" role="radiogroup" aria-label="Período da exportação">
+      <label><input type="radio" name="expPeriodo" value="tela" checked>
+        <span><strong>Período atual da tela</strong><small id="expTelaDesc"></small></span></label>
+
+      <label><input type="radio" name="expPeriodo" value="ano-atual">
+        <span><strong id="expAnoAtualLabel">Ano atual inteiro</strong><small>De 1º de janeiro até hoje, mesmo que a tela esteja em outro período.</small></span></label>
+
+      <label><input type="radio" name="expPeriodo" value="todos">
+        <span><strong>Todo o período</strong><small>Todos os anos com leads no Radar.</small></span></label>
+
+      <label><input type="radio" name="expPeriodo" value="anos">
+        <span><strong>Selecionar anos</strong><small>Um ou mais anos específicos.</small></span></label>
+      <div class="exp-sub"><div class="exp-years" id="expYears"></div></div>
+
+      <label><input type="radio" name="expPeriodo" value="custom">
+        <span><strong>Período específico</strong><small>Datas inicial e final.</small></span></label>
+      <div class="exp-sub">
+        <div class="exp-dates">
+          <label class="muted" for="expDe">De</label><input id="expDe" type="date">
+          <span aria-hidden="true">→</span>
+          <label class="muted" for="expAte">Até</label><input id="expAte" type="date">
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-note">
+      <label><input type="checkbox" id="expKeepFilters" checked>
+        <span><strong>Manter os filtros atuais da tela</strong> (busca, vendedor, status, canal, campanha e cadastro).
+        Só o período é trocado pelo escolhido acima — os dados são buscados de novo no Radar para esse período.
+        Desmarque para exportar todos os leads do período, sem os filtros.</span></label>
+    </div>
+
+    <div class="exp-status" id="expStatus" aria-live="polite"></div>
+    <div class="exp-actions">
+      <button class="btn" id="expCancel" type="button">Cancelar</button>
+      <button class="btn primary" id="expConfirm" type="button">Exportar</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
-const API='https://radarcentrobor-2-teste.onrender.com/api/public/leads-marketing';
-let leads=[],filtered=[];
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=v=>Number(v)>0?Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'—';
-const dateBR=v=>v?new Date(v).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—';
-const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function options(id,values,label){const el=$(id),cur=el.value;el.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option>${esc(v)}</option>`).join('');el.value=cur}
-function renderKpis(){
- const sold=filtered.filter(l=>l.status==='vendeu');
- const sum=(list,k)=>list.reduce((a,l)=>a+(Number(l[k])||0),0);
- const cards=[['Leads',filtered.length,'no filtro atual'],['Gerou venda',sold.length,money(sum(sold,'valor_venda'))],
- ['Propostas',money(sum(filtered,'valor_proposta')),filtered.filter(l=>l.valor_proposta>0).length+' informadas'],
- ['Conversão',(filtered.length?(sold.length/filtered.length*100):0).toFixed(1).replace('.',',')+'%','leads vendidos'],
- ['Sem atendimento',filtered.filter(l=>l.status==='sem_atendimento').length,'aguardando retorno']];
- $('kpis').innerHTML=cards.map(c=>`<article class="kpi"><small>${c[0]}</small><strong>${esc(c[1])}</strong><span>${esc(c[2])}</span></article>`).join('');
-}
-function apply(){
- const q=norm($('q').value),de=$('de').value,ate=$('ate').value;
- filtered=leads.filter(l=>{
-  if($('vendedor').value&&l.vendedor!==$('vendedor').value)return false;
-  if($('status').value&&l.status_label!==$('status').value)return false;
-  if($('campanha').value&&(l.campanha||'Sem campanha')!==$('campanha').value)return false;
-  if($('cadastro').value==='sim'&&!l.cadastro_realizado)return false;
-  if($('cadastro').value==='nao'&&l.cadastro_realizado)return false;
-  const d=String(l.criado_em||'').slice(0,10);
-  if(de&&d<de)return false;if(ate&&d>ate)return false;
-  return !q||norm([l.empresa,l.nome_contato,l.cnpj,l.campanha,l.vendedor,l.email,l.telefone].join(' ')).includes(q);
- });
- renderKpis();
- $('statusLine').textContent=`${filtered.length} lead(s) no filtro atual`;
- $('empty').hidden=filtered.length>0;
- $('tbody').innerHTML=filtered.map((l,i)=>`<tr data-i="${i}"><td>${dateBR(l.criado_em)}</td>
- <td><strong>${esc(l.empresa||l.nome_contato||'Lead')}</strong><div class="muted">${esc(l.nome_contato)}${l.cnpj?' · '+esc(l.cnpj):''}</div></td>
- <td>${esc(l.telefone||'—')}<div class="muted">${esc(l.email||'')}</div></td>
- <td><span class="badge ${esc(l.status)}">${esc(l.status_label)}</span></td><td>${esc(l.vendedor)}</td>
- <td>${esc(l.campanha||'—')}</td><td class="money">${money(l.valor_proposta)}</td><td class="money">${money(l.valor_venda)}</td></tr>`).join('');
- $('cards').innerHTML=filtered.map((l,i)=>`<article class="card" data-i="${i}"><div class="row"><h3>${esc(l.empresa||l.nome_contato||'Lead')}</h3>
- <span class="badge ${esc(l.status)}">${esc(l.status_label)}</span></div><div class="muted">${esc(l.nome_contato)} · ${dateBR(l.criado_em)}</div>
- <div class="row" style="margin-top:10px"><span>${esc(l.vendedor)}</span><strong>${money(l.valor_venda||l.valor_proposta)}</strong></div></article>`).join('');
- document.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>detail(filtered[Number(el.dataset.i)]));
-}
-function field(label,value,wide=false){return `<div class="field${wide?' wide':''}"><small>${label}</small>${esc(value||'—')}</div>`}
-function detail(l){
- $('dTitle').textContent=l.empresa||l.nome_contato||'Lead';
- $('dSub').textContent=`${l.status_label} · ${l.vendedor} · ${dateBR(l.criado_em)}`;
- $('dGrid').innerHTML=[field('Contato',l.nome_contato),field('CNPJ',l.cnpj||'Não informado'),
- field('Telefone / WhatsApp',l.telefone),field('E-mail',l.email),field('Campanha',l.campanha),
- field('Origem',l.origem),field('Cadastro realizado',l.cadastro_realizado?'Sim':'Não'),
- field('Valor proposta',money(l.valor_proposta)),field('Valor venda',money(l.valor_venda)),
- field('Mensagem',l.mensagem,true)].join('');
- $('dHistory').innerHTML=(l.historico||[]).length?l.historico.map(h=>`<div class="event">
- <small>${dateBR(h.criado_em)}${h.autor?' · '+esc(h.autor):''}</small><div>${esc(h.texto)}</div></div>`).join('')
- :'<div class="muted">Nenhum histórico registrado.</div>';
- $('detail').showModal();
-}
-async function load(){
- $('statusLine').textContent='Buscando leads no Radar...';$('refreshBtn').disabled=true;
- try{
-  const res=await fetch(API,{cache:'no-store'});if(!res.ok)throw new Error(res.status);
-  const data=await res.json();leads=data.leads||[];
-  options('vendedor',[...new Set(leads.map(l=>l.vendedor))].sort(),'Todos os vendedores');
-  options('status',[...new Set(leads.map(l=>l.status_label))],'Todos os status');
-  options('campanha',[...new Set(leads.map(l=>l.campanha||'Sem campanha'))].sort(),'Todas as campanhas');
-  apply();
-  $('statusLine').textContent=`${filtered.length} lead(s) · atualizado ${dateBR(data.atualizado_em)} · fonte: Radar Centrobor`;
- }catch(e){$('statusLine').textContent='Não foi possível carregar agora. Toque em Atualizar para tentar de novo.'}
- finally{$('refreshBtn').disabled=false}
-}
-['q','vendedor','status','campanha','cadastro','de','ate'].forEach(id=>$(id).addEventListener('input',apply));
-$('clearBtn').onclick=()=>{['q','vendedor','status','campanha','cadastro','de','ate'].forEach(id=>$(id).value='');apply()};
-$('refreshBtn').onclick=load;$('printBtn').onclick=()=>window.print();
-$('closeBtn').onclick=()=>$('detail').close();
-$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
-$('exportBtn').onclick=()=>{
- const rows=[['Data','Empresa','Contato','CNPJ','Telefone','E-mail','Status','Vendedor','Campanha','Cadastro','Proposta','Venda','Mensagem'],
- ...filtered.map(l=>[dateBR(l.criado_em),l.empresa,l.nome_contato,l.cnpj||'',l.telefone||'',l.email||'',l.status_label,l.vendedor,l.campanha||'',l.cadastro_realizado?'Sim':'Não',l.valor_proposta,l.valor_venda,l.mensagem])];
- const csv='\ufeff'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- a.download='leads-centrobor.csv';a.click();URL.revokeObjectURL(a.href);
+'use strict';
+const API = 'https://radarcentrobor-2-teste.onrender.com/api/public/leads-marketing';
+const ANO_ATUAL = new Date().getFullYear();
+const CHUNK = 60; // renderiza em blocos p/ não travar com milhares de leads
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => Number(v) > 0 ? Number(v).toLocaleString('pt-BR', {style:'currency', currency:'BRL'}) : '—';
+const dateBR = v => v ? new Date(v).toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'}) : '—';
+const dateOnlyBR = v => v ? new Date(v + 'T12:00:00').toLocaleDateString('pt-BR') : '—';
+const norm = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+/* ================= canal / origem da campanha =================
+   Derivado SÓ do dado real (utm_source / campanha / canal vindo do Radar),
+   mesma regra do portal novo. Numérico ou "cpc" não vira Google: fica
+   "Campanha" com o valor bruto no title. Sem dado real = sem chip. */
+const ICONS = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  instagram:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/>',
+  linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+  bot:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r=".5"/><circle cx="15" cy="14" r=".5"/>',
+  mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
+  sprout:'<path d="M7 20h10M12 20v-9"/><path d="M12 11a5 5 0 0 0-5-5H3v1a5 5 0 0 0 5 5h4zM12 8a5 5 0 0 1 5-5h4v1a5 5 0 0 1-5 5h-4z"/>',
+  megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  pen:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  zap:'<path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>',
+  'message-circle':'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/>'
 };
-let deferredInstall=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').hidden=false});
-$('installBtn').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').hidden=true}};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
-load();setInterval(load,300000);
+const svgIcon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.megaphone}</svg>`;
+const CANAIS = [
+  ['instagram','Instagram','instagram',['instagram','insta','ig']],
+  ['facebook','Facebook','facebook',['facebook','fb']],
+  ['meta','Meta','facebook',['meta']],
+  ['linkedin','LinkedIn','linkedin',['linkedin']],
+  ['chatgpt','ChatGPT','bot',['chatgpt','openai']],
+  ['google','Google','search',['google','adwords','gads','youtube']],
+  ['whatsapp','WhatsApp','message-circle',['whatsapp','wpp']],
+  ['email','E-mail','mail',['email','newsletter','mailchimp']],
+  ['organico','Orgânico','sprout',['organico','organic','seo']],
+  ['internet','Internet','globe',['internet']],
+  ['site','Site','globe',['site','web','landing','lp']]
+];
+function canalDe(l) {
+  if (l.canal && l.canal.label) return l.canal;
+  const raw = String(l.utm_source || l.campanha || '').trim();
+  if (!raw || raw === '-') return null;
+  const tokens = new Set(norm(raw).split(/[^a-z0-9]+/).filter(Boolean));
+  if (tokens.has('e') && tokens.has('mail')) tokens.add('email');
+  for (const [canal, label, icon, ts] of CANAIS)
+    if (ts.some(t => tokens.has(t))) return {canal, label, icon};
+  return {canal:'outro', label:'Campanha', icon:'megaphone'};
+}
+function canalChip(l) {
+  const c = canalDe(l);
+  if (!c) return '—';
+  const titulo = [l.campanha && 'Campanha: ' + l.campanha,
+                  l.utm_source && 'Origem (UTM): ' + l.utm_source,
+                  l.utm_medium && 'Meio (UTM): ' + l.utm_medium].filter(Boolean).join(' · ');
+  return `<span class="canal c-${esc(c.canal)}" title="${esc(titulo)}">${svgIcon(c.icon)}${esc(c.label)}</span>`;
+}
+
+/* ================= período =================
+   mode: 'ano-atual' | 'anos' | 'todos' | 'custom'. Padrão: ano corrente. */
+let period = {mode:'ano-atual', anos:[ANO_ATUAL], de:'', ate:''};
+let anosDisponiveis = [ANO_ATUAL];
+let leads = [], filtered = [], atualizadoEm = null, renderedCount = 0;
+
+function periodQuery(p) {
+  const q = new URLSearchParams();
+  if (p.mode === 'todos') q.set('periodo', 'todos');
+  else if (p.mode === 'custom') { if (p.de) q.set('de', p.de); if (p.ate) q.set('ate', p.ate); }
+  else q.set('anos', (p.mode === 'ano-atual' ? [ANO_ATUAL] : p.anos).join(','));
+  return q.toString();
+}
+function periodLabel(p) {
+  if (p.mode === 'todos') return 'Todo o período';
+  if (p.mode === 'ano-atual') return 'Ano de ' + ANO_ATUAL;
+  if (p.mode === 'anos') return p.anos.length === 1 ? 'Ano de ' + p.anos[0]
+    : 'Anos ' + [...p.anos].sort((a,b)=>a-b).join(', ');
+  return (p.de ? dateOnlyBR(p.de) : 'início') + ' a ' + (p.ate ? dateOnlyBR(p.ate) : 'hoje');
+}
+function periodSlug(p) {
+  if (p.mode === 'todos') return 'todo-periodo';
+  if (p.mode === 'custom') return (p.de || 'inicio') + '_a_' + (p.ate || 'hoje');
+  return (p.mode === 'ano-atual' ? [ANO_ATUAL] : [...p.anos].sort((a,b)=>a-b)).join('-');
+}
+/* Fallback: se o backend antigo ignorar a query e devolver tudo,
+   o período é aplicado aqui no cliente — a tela nunca mostra fora do período. */
+function inPeriod(l, p) {
+  const d = String(l.criado_em || '').slice(0, 10);
+  if (!d) return p.mode === 'todos';
+  if (p.mode === 'todos') return true;
+  if (p.mode === 'custom') return (!p.de || d >= p.de) && (!p.ate || d <= p.ate);
+  const anos = p.mode === 'ano-atual' ? [ANO_ATUAL] : p.anos;
+  return anos.includes(Number(d.slice(0, 4)));
+}
+
+/* ================= busca de dados ================= */
+const demoMode = new URLSearchParams(location.search).has('demo') &&
+  (location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname));
+
+async function fetchLeads(p) {
+  if (demoMode) return demoData(p);
+  const res = await fetch(API + '?' + periodQuery(p), {cache:'no-store'});
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  return {
+    leads: (data.leads || []).filter(l => inPeriod(l, p)),
+    atualizado_em: data.atualizado_em || null,
+    anos_disponiveis: data.anos_disponiveis || null
+  };
+}
+
+function setStatus(text, loading = false) {
+  $('statusText').textContent = text;
+  $('statusLine').classList.toggle('loading', loading);
+}
+function skeletonKpis() {
+  $('kpis').innerHTML = Array.from({length:5}, () =>
+    `<article class="kpi"><small class="skel">Leads</small><strong class="skel">000</strong><span class="skel">carregando</span></article>`).join('');
+}
+
+async function load() {
+  setStatus('Buscando leads de ' + periodLabel(period).toLowerCase() + ' no Radar…', true);
+  $('refreshBtn').disabled = true;
+  if (!leads.length) skeletonKpis();
+  try {
+    const data = await fetchLeads(period);
+    leads = data.leads;
+    atualizadoEm = data.atualizado_em;
+    if (Array.isArray(data.anos_disponiveis) && data.anos_disponiveis.length) {
+      anosDisponiveis = [...new Set(data.anos_disponiveis.map(Number))].sort((a,b)=>b-a);
+    } else if (period.mode === 'todos' && leads.length) {
+      anosDisponiveis = [...new Set(leads.map(l => Number(String(l.criado_em).slice(0,4))))].sort((a,b)=>b-a);
+    }
+    if (!anosDisponiveis.includes(ANO_ATUAL)) anosDisponiveis.unshift(ANO_ATUAL);
+    buildYearPickers();
+    populateFilterOptions();
+    apply();
+  } catch (e) {
+    setStatus('Não foi possível carregar agora. Toque em Atualizar para tentar de novo.');
+    if (!leads.length) $('kpis').innerHTML = '';
+  } finally {
+    $('refreshBtn').disabled = false;
+  }
+}
+
+/* ================= filtros (sem o período) ================= */
+function populateFilterOptions() {
+  const fill = (id, values, label) => {
+    const el = $(id), cur = el.value;
+    el.innerHTML = `<option value="">${label}</option>` +
+      values.map(v => `<option>${esc(v)}</option>`).join('');
+    el.value = values.includes(cur) ? cur : '';
+  };
+  fill('vendedor', [...new Set(leads.map(l => l.vendedor).filter(Boolean))].sort(), 'Todos os vendedores');
+  fill('status', [...new Set(leads.map(l => l.status_label).filter(Boolean))], 'Todos os status');
+  fill('campanha', [...new Set(leads.map(l => l.campanha || 'Sem campanha'))].sort(), 'Todas as campanhas');
+  fill('canal', [...new Set(leads.map(l => canalDe(l)?.label || 'Sem canal'))].sort(), 'Todos os canais');
+}
+function passesFilters(l) {
+  if ($('vendedor').value && l.vendedor !== $('vendedor').value) return false;
+  if ($('status').value && l.status_label !== $('status').value) return false;
+  if ($('campanha').value && (l.campanha || 'Sem campanha') !== $('campanha').value) return false;
+  if ($('canal').value && (canalDe(l)?.label || 'Sem canal') !== $('canal').value) return false;
+  if ($('cadastro').value === 'sim' && !l.cadastro_realizado) return false;
+  if ($('cadastro').value === 'nao' && l.cadastro_realizado) return false;
+  const q = norm($('q').value.trim());
+  return !q || norm([l.empresa, l.nome_contato, l.cnpj, l.campanha, canalDe(l)?.label,
+                     l.vendedor, l.email, l.telefone].join(' ')).includes(q);
+}
+
+/* ================= KPIs + lista em chunks ================= */
+function renderKpis(list) {
+  const sold = list.filter(l => l.status === 'vendeu');
+  const sum = k => list.reduce((a, l) => a + (Number(l[k]) || 0), 0);
+  const cards = [
+    ['Leads', list.length.toLocaleString('pt-BR'), periodLabel(period).toLowerCase() + ' · filtro atual'],
+    ['Gerou venda', sold.length.toLocaleString('pt-BR'), money(sold.reduce((a,l)=>a+(Number(l.valor_venda)||0),0))],
+    ['Propostas', money(sum('valor_proposta')), list.filter(l => l.valor_proposta > 0).length + ' informadas'],
+    ['Conversão', (list.length ? sold.length / list.length * 100 : 0).toFixed(1).replace('.', ',') + '%', 'leads vendidos'],
+    ['Sem atendimento', list.filter(l => l.status === 'sem_atendimento').length.toLocaleString('pt-BR'), 'aguardando retorno']
+  ];
+  $('kpis').innerHTML = cards.map(c =>
+    `<article class="kpi"><small>${c[0]}</small><strong>${esc(c[1])}</strong><span>${esc(c[2])}</span></article>`).join('');
+}
+
+function rowHTML(l, i) {
+  const c = canalDe(l);
+  return `<tr data-i="${i}" tabindex="0" aria-label="Abrir detalhe de ${esc(l.empresa || l.nome_contato || 'lead')}">
+    <td>${dateBR(l.criado_em)}</td>
+    <td><strong>${esc(l.empresa || l.nome_contato || 'Lead')}</strong>
+      <div class="muted">${esc(l.nome_contato || '')}${l.cnpj ? ' · ' + esc(l.cnpj) : ''}</div></td>
+    <td>${esc(l.telefone || '—')}<div class="muted">${esc(l.email || '')}</div></td>
+    <td><span class="badge ${esc(l.status)}">${esc(l.status_label)}</span></td>
+    <td>${esc(l.vendedor || '—')}</td>
+    <td>${canalChip(l)}${l.campanha && c && l.campanha.toLowerCase() !== c.label.toLowerCase()
+        ? `<div class="muted">${esc(l.campanha)}</div>` : ''}</td>
+    <td class="money">${money(l.valor_proposta)}</td>
+    <td class="money">${money(l.valor_venda)}</td></tr>`;
+}
+function cardHTML(l, i) {
+  return `<article class="card" data-i="${i}" tabindex="0" role="button"
+      aria-label="Abrir detalhe de ${esc(l.empresa || l.nome_contato || 'lead')}">
+    <div class="row"><h3>${esc(l.empresa || l.nome_contato || 'Lead')}</h3>
+      <span class="badge ${esc(l.status)}">${esc(l.status_label)}</span></div>
+    <div class="muted">${esc(l.nome_contato || '')} · ${dateBR(l.criado_em)}</div>
+    <div class="row" style="margin-top:10px"><span>${esc(l.vendedor || '—')}</span>
+      ${canalDe(l) ? canalChip(l) : ''}<strong>${money(l.valor_venda || l.valor_proposta)}</strong></div>
+  </article>`;
+}
+function renderChunk(reset = false) {
+  if (reset) { renderedCount = 0; $('tbody').innerHTML = ''; $('cards').innerHTML = ''; }
+  const from = renderedCount;
+  const to = Math.min(from + CHUNK, filtered.length);
+  const slice = filtered.slice(from, to);
+  $('tbody').insertAdjacentHTML('beforeend', slice.map((l, j) => rowHTML(l, from + j)).join(''));
+  $('cards').insertAdjacentHTML('beforeend', slice.map((l, j) => cardHTML(l, from + j)).join(''));
+  renderedCount = to;
+  const remaining = filtered.length - to;
+  $('moreBar').hidden = remaining <= 0;
+  if (remaining > 0) $('moreBtn').textContent =
+    `Mostrar mais ${Math.min(CHUNK, remaining)} de ${remaining.toLocaleString('pt-BR')} restantes`;
+  $('empty').hidden = filtered.length > 0;
+}
+function apply() {
+  filtered = leads.filter(passesFilters);
+  renderKpis(filtered);
+  renderChunk(true);
+  setStatus(`${filtered.length.toLocaleString('pt-BR')} lead(s) · ${periodLabel(period)}` +
+    (atualizadoEm ? ` · atualizado ${dateBR(atualizadoEm)}` : '') + ' · fonte: Radar Centrobor' +
+    (demoMode ? ' · DEMONSTRAÇÃO com dados fictícios' : ''));
+}
+
+/* ================= detalhe + timeline ================= */
+function isAutoEvent(h) {
+  const tipo = norm(h.tipo || h.categoria || h.origem || '');
+  if (h.automatico === true || h.sistema === true) return true;
+  if (/(auto|sistema|evento|status|atribu|importa|spam)/.test(tipo)) return true;
+  const autor = norm(h.autor || '');
+  if (['sistema','radar','automatico','automacao','robo'].includes(autor)) return true;
+  return /^(status (alterado|mudou)|lead (criado|recebido|atribuido|delegado|importado|marcado)|atribuido a|delegado a|vendedor (alterado|definido)|marcado como|spam|cadastro (realizado|detectado)|proposta (registrada|atualizada)|venda (registrada|atualizada))/i
+    .test(norm(h.texto || ''));
+}
+function historyHTML(l) {
+  const hist = [...(l.historico || [])].sort((a, b) =>
+    String(b.criado_em || '').localeCompare(String(a.criado_em || '')));
+  if (!hist.length) return '<div class="muted">Nenhuma observação ou evento registrado.</div>';
+  return hist.map(h => {
+    const auto = isAutoEvent(h);
+    return `<div class="event${auto ? ' auto' : ''}">
+      <div class="eicon">${svgIcon(auto ? 'zap' : 'pen')}</div>
+      <div class="ebody">
+        <div class="emeta"><span class="ekind">${auto ? 'Evento automático' : 'Anotação'}</span>
+          <span>${dateBR(h.criado_em)}</span>
+          ${h.autor ? `<span>· ${esc(h.autor)}</span>` : (auto ? '<span>· Sistema</span>' : '')}</div>
+        <div class="etext">${esc(h.texto || '')}</div>
+      </div></div>`;
+  }).join('');
+}
+const field = (label, value, wide = false) =>
+  `<div class="field${wide ? ' wide' : ''}"><small>${label}</small>${esc(value || '—')}</div>`;
+function detail(l) {
+  if (!l) return;
+  $('dTitle').textContent = l.empresa || l.nome_contato || 'Lead';
+  $('dSub').textContent = `${l.status_label || ''} · ${l.vendedor || 'sem vendedor'} · ${dateBR(l.criado_em)}`;
+  $('dGrid').innerHTML = [
+    field('Contato', l.nome_contato),
+    field('CNPJ', l.cnpj || 'Não informado'),
+    field('Telefone / WhatsApp', l.telefone),
+    field('E-mail', l.email),
+    `<div class="field"><small>Canal de origem</small>${canalChip(l)}</div>`,
+    field('Campanha', l.campanha),
+    field('Origem (UTM)', [l.utm_source, l.utm_medium].filter(Boolean).join(' · ') || l.origem),
+    field('Cadastro realizado', l.cadastro_realizado ? 'Sim' : 'Não'),
+    field('Valor proposta', money(l.valor_proposta)),
+    field('Valor venda', money(l.valor_venda)),
+    field('Mensagem', l.mensagem, true)
+  ].join('');
+  $('dHistory').innerHTML = historyHTML(l);
+  $('detail').showModal();
+}
+
+/* ================= seletor de período ================= */
+function syncPeriodUI() {
+  $('segAnoAtual').textContent = 'Ano atual (' + ANO_ATUAL + ')';
+  $('segAnoAtual').setAttribute('aria-pressed', period.mode === 'ano-atual');
+  $('segAnos').setAttribute('aria-pressed', period.mode === 'anos');
+  $('segAnos').textContent = period.mode === 'anos'
+    ? 'Anos: ' + [...period.anos].sort((a,b)=>a-b).join(', ') + '…' : 'Selecionar anos…';
+  $('segTodos').setAttribute('aria-pressed', period.mode === 'todos');
+  $('periodDesc').innerHTML = 'Mostrando: <strong>' + esc(periodLabel(period)) + '</strong>';
+  if (period.mode !== 'custom') { $('de').value = ''; $('ate').value = ''; }
+}
+function setPeriod(p) { period = p; syncPeriodUI(); load(); }
+
+function buildYearPickers() {
+  const checked = new Set(period.mode === 'anos' ? period.anos : [ANO_ATUAL]);
+  $('yearsGrid').innerHTML = anosDisponiveis.map(a =>
+    `<label><input type="checkbox" value="${a}" ${checked.has(a) ? 'checked' : ''}> ${a}</label>`).join('');
+  $('expYears').innerHTML = anosDisponiveis.map(a =>
+    `<label><input type="checkbox" value="${a}" ${a === ANO_ATUAL ? 'checked' : ''}> ${a}</label>`).join('');
+}
+
+$('segAnoAtual').onclick = () => { $('yearsPop').hidden = true; setPeriod({mode:'ano-atual', anos:[ANO_ATUAL], de:'', ate:''}); };
+$('segTodos').onclick = () => { $('yearsPop').hidden = true; setPeriod({mode:'todos', anos:[], de:'', ate:''}); };
+$('segAnos').onclick = () => {
+  const pop = $('yearsPop');
+  pop.hidden = !pop.hidden;
+  $('segAnos').setAttribute('aria-expanded', !pop.hidden);
+  if (!pop.hidden) buildYearPickers();
+};
+$('yearsCancel').onclick = () => { $('yearsPop').hidden = true; };
+$('yearsApply').onclick = () => {
+  const anos = [...$('yearsGrid').querySelectorAll('input:checked')].map(i => Number(i.value));
+  if (!anos.length) return;
+  $('yearsPop').hidden = true;
+  setPeriod(anos.length === 1 && anos[0] === ANO_ATUAL
+    ? {mode:'ano-atual', anos:[ANO_ATUAL], de:'', ate:''}
+    : {mode:'anos', anos, de:'', ate:''});
+};
+document.addEventListener('click', e => {
+  const pop = $('yearsPop');
+  if (!pop.hidden && !pop.contains(e.target) && e.target !== $('segAnos') && !$('segAnos').contains(e.target))
+    pop.hidden = true;
+});
+const onDates = debounce(() => {
+  const de = $('de').value, ate = $('ate').value;
+  if (!de && !ate) return;
+  setPeriod({mode:'custom', anos:[], de, ate});
+}, 350);
+$('de').addEventListener('input', onDates);
+$('ate').addEventListener('input', onDates);
+
+/* ================= exportação (Excel / PDF) ================= */
+let exportKind = 'excel';
+function openExport(kind) {
+  exportKind = kind;
+  $('expTitle').textContent = kind === 'excel' ? 'Exportar para Excel' : 'Gerar PDF';
+  $('expSub').textContent = kind === 'excel'
+    ? 'Arquivo CSV que abre no Excel, com canal, observações e histórico resumido.'
+    : 'Impressão limpa com título do período, indicadores e a tabela completa.';
+  $('expTelaDesc').textContent = 'Agora a tela está em: ' + periodLabel(period) + '.';
+  $('expAnoAtualLabel').textContent = 'Ano atual inteiro (' + ANO_ATUAL + ')';
+  $('expConfirm').textContent = kind === 'excel' ? 'Baixar Excel' : 'Gerar PDF';
+  $('expStatus').textContent = '';
+  buildYearPickers();
+  document.querySelector('input[name="expPeriodo"][value="tela"]').checked = true;
+  $('exportDialog').showModal();
+}
+function chosenExportPeriod() {
+  const v = document.querySelector('input[name="expPeriodo"]:checked')?.value || 'tela';
+  if (v === 'tela') return period;
+  if (v === 'ano-atual') return {mode:'ano-atual', anos:[ANO_ATUAL], de:'', ate:''};
+  if (v === 'todos') return {mode:'todos', anos:[], de:'', ate:''};
+  if (v === 'anos') {
+    const anos = [...$('expYears').querySelectorAll('input:checked')].map(i => Number(i.value));
+    return anos.length ? {mode:'anos', anos, de:'', ate:''} : null;
+  }
+  const de = $('expDe').value, ate = $('expAte').value;
+  return (de || ate) ? {mode:'custom', anos:[], de, ate} : null;
+}
+const samePeriod = (a, b) => periodQuery(a) === periodQuery(b);
+
+async function runExport() {
+  const p = chosenExportPeriod();
+  if (!p) { $('expStatus').textContent = 'Escolha pelo menos um ano ou informe as datas do período.'; return; }
+  const keep = $('expKeepFilters').checked;
+  $('expConfirm').disabled = true;
+  $('expStatus').textContent = 'Buscando os leads de ' + periodLabel(p).toLowerCase() + ' no Radar…';
+  try {
+    // mesmo período da tela = reaproveita o que já está carregado (rápido);
+    // período diferente = busca de novo no endpoint, sem mexer na tela.
+    const base = samePeriod(p, period) ? leads : (await fetchLeads(p)).leads;
+    const list = keep ? base.filter(passesFilters) : base;
+    if (!list.length) { $('expStatus').textContent = 'Nenhum lead nesse período' + (keep ? ' com os filtros atuais.' : '.'); return; }
+    if (exportKind === 'excel') downloadCSV(list, p, keep);
+    else printPDF(list, p, keep);
+    $('exportDialog').close();
+  } catch (e) {
+    $('expStatus').textContent = 'Não foi possível buscar esse período agora. Tente de novo.';
+  } finally {
+    $('expConfirm').disabled = false;
+  }
+}
+
+function historySummary(l) {
+  return [...(l.historico || [])]
+    .sort((a, b) => String(a.criado_em || '').localeCompare(String(b.criado_em || '')))
+    .map(h => `[${dateBR(h.criado_em)}${h.autor ? ' · ' + h.autor : ''}${isAutoEvent(h) ? ' · automático' : ''}] ${h.texto || ''}`)
+    .join(' | ');
+}
+function notesOnly(l) {
+  return (l.historico || []).filter(h => !isAutoEvent(h))
+    .map(h => `[${dateBR(h.criado_em)}${h.autor ? ' · ' + h.autor : ''}] ${h.texto || ''}`).join(' | ');
+}
+function downloadCSV(list, p, keep) {
+  const rows = [['Data','Empresa','Contato','CNPJ','Telefone','E-mail','Status','Vendedor',
+                 'Canal','Campanha','Origem (UTM)','Meio (UTM)','Cadastro realizado',
+                 'Valor proposta','Valor venda','Mensagem','Observações / anotações','Histórico resumido'],
+    ...list.map(l => [dateBR(l.criado_em), l.empresa, l.nome_contato, l.cnpj || '', l.telefone || '',
+      l.email || '', l.status_label, l.vendedor, canalDe(l)?.label || '', l.campanha || '',
+      l.utm_source || '', l.utm_medium || '', l.cadastro_realizado ? 'Sim' : 'Não',
+      l.valor_proposta, l.valor_venda, l.mensagem, notesOnly(l), historySummary(l)])];
+  const csv = '\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = `leads-centrobor-${periodSlug(p)}${keep ? '-filtrado' : ''}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+function printPDF(list, p, keep) {
+  const sold = list.filter(l => l.status === 'vendeu');
+  const sum = (arr, k) => arr.reduce((a, l) => a + (Number(l[k]) || 0), 0);
+  const logo = document.querySelector('.logo').outerHTML;
+  $('printArea').innerHTML = `
+    <div class="p-brand">${logo}<h1>Radar Centrobor · Leads</h1></div>
+    <div class="p-period">${esc(periodLabel(p))}</div>
+    <div class="p-meta">Gerado em ${dateBR(new Date().toISOString())} · ${list.length.toLocaleString('pt-BR')} lead(s)${keep ? ' · com os filtros atuais da tela' : ' · sem filtros'} · fonte: Radar Centrobor</div>
+    <div class="p-kpis">
+      <div><small>Leads</small><strong>${list.length.toLocaleString('pt-BR')}</strong></div>
+      <div><small>Gerou venda</small><strong>${sold.length.toLocaleString('pt-BR')} · ${money(sum(sold,'valor_venda'))}</strong></div>
+      <div><small>Propostas</small><strong>${money(sum(list,'valor_proposta'))}</strong></div>
+      <div><small>Conversão</small><strong>${(list.length ? sold.length/list.length*100 : 0).toFixed(1).replace('.',',')}%</strong></div>
+      <div><small>Sem atendimento</small><strong>${list.filter(l=>l.status==='sem_atendimento').length.toLocaleString('pt-BR')}</strong></div>
+    </div>
+    <table><thead><tr><th>Data</th><th>Lead</th><th>Contato</th><th>Status</th><th>Vendedor</th>
+      <th>Origem / campanha</th><th>Proposta</th><th>Venda</th></tr></thead>
+    <tbody>${list.map(l => `<tr>
+      <td>${dateBR(l.criado_em)}</td>
+      <td><strong>${esc(l.empresa || l.nome_contato || 'Lead')}</strong><div class="muted">${esc(l.nome_contato || '')}${l.cnpj ? ' · ' + esc(l.cnpj) : ''}</div></td>
+      <td>${esc(l.telefone || '—')}<div class="muted">${esc(l.email || '')}</div></td>
+      <td><span class="badge ${esc(l.status)}">${esc(l.status_label)}</span></td>
+      <td>${esc(l.vendedor || '—')}</td>
+      <td>${canalChip(l)}${l.campanha ? `<div class="muted">${esc(l.campanha)}</div>` : ''}</td>
+      <td class="money">${money(l.valor_proposta)}</td>
+      <td class="money">${money(l.valor_venda)}</td></tr>`).join('')}
+    </tbody></table>`;
+  window.print();
+}
+
+/* ================= ligações ================= */
+['vendedor','status','canal','campanha','cadastro'].forEach(id => $(id).addEventListener('input', apply));
+$('q').addEventListener('input', debounce(apply, 180));
+$('clearBtn').onclick = () => {
+  ['q','vendedor','status','canal','campanha','cadastro'].forEach(id => $(id).value = '');
+  apply();
+};
+$('refreshBtn').onclick = load;
+$('exportBtn').onclick = () => openExport('excel');
+$('printBtn').onclick = () => openExport('pdf');
+$('expConfirm').onclick = runExport;
+$('expCancel').onclick = () => $('exportDialog').close();
+$('expClose').onclick = () => $('exportDialog').close();
+$('closeBtn').onclick = () => $('detail').close();
+for (const dlg of [$('detail'), $('exportDialog')])
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+const openFromEvent = e => {
+  const el = e.target.closest('[data-i]');
+  if (el) detail(filtered[Number(el.dataset.i)]);
+};
+$('tbody').addEventListener('click', openFromEvent);
+$('cards').addEventListener('click', openFromEvent);
+for (const box of [$('tbody'), $('cards')])
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFromEvent(e); }
+  });
+
+$('moreBtn').onclick = () => renderChunk(false);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(entries => {
+    if (entries.some(en => en.isIntersecting) && !$('moreBar').hidden) {
+      renderChunk(false);
+    }
+  }, {rootMargin: '600px'}).observe($('sentinel'));
+}
+
+let deferredInstall = null;
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredInstall = e; $('installBtn').hidden = false;
+});
+$('installBtn').onclick = async () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  await deferredInstall.userChoice;
+  deferredInstall = null; $('installBtn').hidden = true;
+};
+if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
+  navigator.serviceWorker.register('service-worker.js').catch(() => {});
+
+syncPeriodUI();
+buildYearPickers();
+load().then(() => { // só demonstração local: ?demo=1&abrir=export|detalhe
+  if (!demoMode) return;
+  const abrir = new URLSearchParams(location.search).get('abrir');
+  if (abrir === 'export') openExport('excel');
+  if (abrir === 'detalhe') detail(filtered[0]);
+});
+setInterval(() => { if (!document.hidden) load(); }, 300000);
+
+/* ================= demonstração local (só localhost/file + ?demo) ================= */
+function demoData(p) {
+  const mk = (d, empresa, contato, status, label, vendedor, utm, campanha, prop, venda, hist) => ({
+    criado_em: d, empresa, nome_contato: contato, cnpj: '12.345.678/0001-90',
+    telefone: '(11) 98765-4321', email: 'contato@empresaexemplo.com.br',
+    status, status_label: label, vendedor, utm_source: utm, utm_medium: 'cpc',
+    campanha, origem: utm, cadastro_realizado: venda > 0,
+    valor_proposta: prop, valor_venda: venda,
+    mensagem: 'Preciso de correia transportadora para a planta nova. Podem cotar?',
+    historico: hist
+  });
+  const all = [
+    mk(ANO_ATUAL+'-12-10T09:14:00','Metalúrgica Exemplo Ltda','Ana Souza','vendeu','Vendeu','Lorena Martins','instagram','instagram_correias_dez', 48200, 45900, [
+      {criado_em:ANO_ATUAL+'-12-10T09:14:00', autor:'Sistema', texto:'Lead criado a partir do formulário do site.'},
+      {criado_em:ANO_ATUAL+'-12-10T09:15:00', autor:'Sistema', texto:'Lead atribuído a Lorena Martins.'},
+      {criado_em:ANO_ATUAL+'-12-10T11:02:00', autor:'Lorena Martins', texto:'Falei com a Ana: planta nova em Guarulhos, precisa de 3 correias EP 630. Enviei proposta e ela aprovou no mesmo dia.\nPedido segue para faturamento.'},
+      {criado_em:ANO_ATUAL+'-12-11T08:30:00', autor:'Sistema', texto:'Status alterado para Vendeu.'}
+    ]),
+    mk(ANO_ATUAL+'-12-09T15:40:00','Agro Exemplo S.A.','Carlos Prado','em_atendimento','Em atendimento','Dimas Lima','google','google_search_correias', 128000, 0, [
+      {criado_em:ANO_ATUAL+'-12-09T15:40:00', autor:'Sistema', texto:'Lead recebido via campanha.'},
+      {criado_em:ANO_ATUAL+'-12-10T08:05:00', autor:'Dimas Lima', texto:'Cliente pediu revisão da proposta com frete incluso. Retorno combinado para sexta.'}
+    ]),
+    mk(ANO_ATUAL+'-12-08T10:02:00','Papel e Celulose Exemplo','Mariana Reis','sem_atendimento','Sem atendimento','Fábio Prado','facebook','facebook_leads_industria', 0, 0, [
+      {criado_em:ANO_ATUAL+'-12-08T10:02:00', autor:'Sistema', texto:'Lead criado a partir do formulário do site.'}
+    ]),
+    mk(ANO_ATUAL+'-11-27T13:22:00','Mineração Exemplo','João Batista','nao_fechou','Não fechou','Eduardo Mineiro','internet','internet_organico', 96500, 0, [
+      {criado_em:ANO_ATUAL+'-11-28T09:00:00', autor:'Eduardo Mineiro', texto:'Preço ficou acima do concorrente. Deixar para retomar no próximo trimestre.'},
+      {criado_em:ANO_ATUAL+'-12-01T09:00:00', autor:'Sistema', texto:'Status alterado para Não fechou.'}
+    ]),
+    mk((ANO_ATUAL-1)+'-06-15T11:00:00','Cimento Exemplo Ltda','Paula Nunes','vendeu','Vendeu','Lorena Martins','google','google_search_correias', 210000, 198000, [
+      {criado_em:(ANO_ATUAL-1)+'-06-16T10:00:00', autor:'Lorena Martins', texto:'Fechou contrato anual de fornecimento.'}
+    ]),
+    mk((ANO_ATUAL-2)+'-03-04T09:30:00','Siderúrgica Exemplo','Roberto Alves','em_aberto','Em aberto','Dimas Lima','','', 0, 0, [])
+  ];
+  // replica p/ testar chunks/KPIs com volume
+  const many = [];
+  for (let i = 0; i < 140; i++) {
+    const base = all[i % 4];
+    many.push({...base, empresa: base.empresa.replace('Exemplo', 'Exemplo ' + (i + 1)),
+      criado_em: ANO_ATUAL + '-12-' + String(1 + (i % 14)).padStart(2,'0') + 'T08:00:00'});
+  }
+  const pool = [...all, ...many];
+  return Promise.resolve({
+    leads: pool.filter(l => inPeriod(l, p)),
+    atualizado_em: new Date().toISOString(),
+    anos_disponiveis: [ANO_ATUAL, ANO_ATUAL - 1, ANO_ATUAL - 2]
+  });
+}
 </script>
 </body>
 </html>
