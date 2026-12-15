@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Logo Radar transparente: nenhum fundo/caixa, só os anéis -->
-  <circle cx="32" cy="32" r="27" fill="none" stroke="#0a1628" stroke-width="4"/>
-  <circle cx="32" cy="32" r="17" fill="none" stroke="#0aa15f" stroke-width="3.5"/>
-  <circle cx="32" cy="32" r="7.5" fill="none" stroke="#0a1628" stroke-width="3"/>
+  <!-- Radar transparente, sem fundo e sem borda preta -->
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#0aa15f" stroke-width="4"/>
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#087f4d" stroke-width="3.5"/>
+  <circle cx="32" cy="32" r="7.5" fill="none" stroke="#0aa15f" stroke-width="3"/>
   <path d="M32 32 L50 15" stroke="#0aa15f" stroke-width="4" stroke-linecap="round"/>
   <circle cx="32" cy="32" r="3.4" fill="#087f4d"/>
   <circle cx="44" cy="22" r="3" fill="#0aa15f"/>
